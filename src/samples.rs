@@ -2675,7 +2675,7 @@ pub fn decode_packed_samples_stereo_hybrid_lossless_raw(
 /// Decode `count` mono samples from a `0x0A` packed-samples payload,
 /// using a freshly-built [`DecodeState`].
 ///
-/// Composes [`PackedSamples::bit_reader`] with [`decode_sample_stateful`]
+/// Composes [`PackedSamples::bit_reader`](crate::PackedSamples::bit_reader) with [`decode_sample_stateful`]
 /// in a fixed loop, returning a `Vec<i32>` of `count` samples on
 /// success. Errors propagate verbatim:
 ///
@@ -2989,7 +2989,7 @@ pub fn decode_sample_stateful_stereo(
 /// returning a `Vec<i32>` of `frames * 2` interleaved samples in
 /// (left, right, left, right, …) order.
 ///
-/// Composes [`PackedSamples::bit_reader`] with
+/// Composes [`PackedSamples::bit_reader`](crate::PackedSamples::bit_reader) with
 /// [`decode_sample_stateful_stereo`] in a fixed loop. Errors propagate
 /// verbatim — see [`decode_packed_samples_mono`] for the error
 /// catalogue, all of which apply identically here.

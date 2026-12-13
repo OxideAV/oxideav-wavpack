@@ -837,7 +837,7 @@ pub fn encode_block_stereo(
 /// (mid/side) stereo** `wvpk` block — the raw (no-decorrelation) lossless
 /// path with the spec §5.4 joint-stereo flag (bit 4) set.
 ///
-/// The forward mid/side transform ([`forward_joint_stereo`]) is applied
+/// The forward mid/side transform (`forward_joint_stereo`) is applied
 /// per `(L, R)` pair before entropy coding; the decoder runs the inverse
 /// ([`crate::crc::undo_joint_stereo`]) after decode and computes the §5
 /// CRC over the recovered true L/R. The spec §5.4 `mid >> 1` truncation
@@ -1115,7 +1115,7 @@ fn derive_mono_passes_for_spec(
 /// Each sweep re-trains the §3.4 adaptation starting from the previous
 /// sweep's quantized weights, walking the stored starting weights
 /// toward the block's own `quantize ∘ train` fixpoint (see
-/// [`derive_mono_passes_for_spec`]'s sweep semantics). One iteration is
+/// `derive_mono_passes_for_spec`'s sweep semantics). One iteration is
 /// exactly [`derive_mono_passes`]; two is usually where most of the
 /// refinement lands, since the stored `0x03` byte only resolves the
 /// weight to steps of 8. The result is serializable by construction and

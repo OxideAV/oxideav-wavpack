@@ -434,7 +434,7 @@ enum EncodeMode {
 /// ([`encode_block_mono_best`] / [`encode_block_stereo_best`], joint /
 /// decorrelation / left-shift decisions included, at
 /// [`DecorrProfile::Normal`]); wider layouts use the mono-member
-/// multichannel grouping ([`encode_multichannel_stream_at`]).
+/// multichannel grouping ([`encode_multichannel_stream_at`](crate::encode_multichannel_stream_at)).
 #[derive(Debug)]
 pub struct WavPackEncoder {
     params: CodecParameters,

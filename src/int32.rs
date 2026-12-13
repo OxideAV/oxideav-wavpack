@@ -197,7 +197,7 @@ pub fn reassemble_int32(
 /// half — the reference lossy decode of trailing-ones and
 /// duplicated-low-bit profiles carries all-zero low windows, while
 /// the lossless pair decode re-inserts the exact pattern). The mirror
-/// of [`crate::float::reassemble_float_implied`] for `INT32_DATA`.
+/// of `crate::float::reassemble_float_implied` for `INT32_DATA`.
 /// No extension CRC is returned — there is no stored `crc_wvx` to
 /// compare against.
 pub fn reassemble_int32_implied(pcm: &mut [i32], info: &Int32Info) {

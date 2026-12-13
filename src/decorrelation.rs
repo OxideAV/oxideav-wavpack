@@ -1311,10 +1311,10 @@ pub fn recorrelate_stereo(passes: &mut [DecorrPass], buffer: &mut [i32]) -> Resu
 ///    ([`decode_term_byte`]: `term = (byte & 0x1f) - 5`, delta in the top
 ///    3 bits) — distinct from the unbiased wiki reading of
 ///    [`expand_terms`];
-/// 2. expands the `0x03` weight bytes ([`expand_weight_byte`]) one per
+/// 2. expands the `0x03` weight bytes (`expand_weight_byte`) one per
 ///    pass (mono = one weight per term);
 /// 3. expands the `0x04` seed words and partitions them per term **in
-///    wire order** (each term consumes [`seed_count`] samples), then
+///    wire order** (each term consumes `seed_count` samples), then
 /// 4. reverses the term / weight / seed-group lists together so the
 ///    returned passes are application-ordered.
 ///
@@ -1467,7 +1467,7 @@ pub fn assemble_mono_passes(
 ///   stereo pass carries two weight bytes laid out channel-A-then-channel-B
 ///   within the pass. The payload therefore holds `2 * nterms` bytes.
 /// * **Seed samples (`0x04`)**: "per channel", with the per-channel count
-///   tied to the term class ([`seed_count`]: `17`/`18` → 2, `1..8` → `term`,
+///   tied to the term class (`seed_count`: `17`/`18` → 2, `1..8` → `term`,
 ///   cross → 1). An extrapolator pass stores channel A's two words then
 ///   channel B's; a fixed-lag pass stores its words **interleaved**
 ///   (`A[0], B[0], A[1], B[1], …`, oldest first — round-493 black-box
