@@ -14,4 +14,4 @@ keywords = ["multimedia", "audio", "wavpack", "lossless", "pure-rust"]
 categories = ["multimedia::encoding", "multimedia::audio"]
 
 [dependencies]
-oxideav-core = "0.1"
+oxideav-core = "0.3"
